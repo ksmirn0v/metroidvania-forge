@@ -1,9 +1,24 @@
 [gd_scene format=3 uid="uid://c1jp1g0o55irr"]
 
-[ext_resource type="Texture2D" uid="uid://die4tnof7q7g5" path="res://icon.svg" id="1_rupst"]
+[sub_resource type="Gradient" id="Gradient_edjgo"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
 
-[node name="Node2D" type="Node2D" unique_id=1644707172]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rupst"]
+gradient = SubResource("Gradient_edjgo")
+width = 32
+height = 32
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1901513011]
-position = Vector2(226, 131)
-texture = ExtResource("1_rupst")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rupst"]
+size = Vector2(32, 32)
+
+[node name="Playground" type="Node2D" unique_id=1644707172]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=61236414]
+position = Vector2(239, 269)
+scale = Vector2(16, 1)
+texture = SubResource("GradientTexture2D_rupst")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=803182731]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1762926072]
+shape = SubResource("RectangleShape2D_rupst")

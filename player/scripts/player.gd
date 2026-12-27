@@ -1,8 +1,11 @@
 class_name Player extends CharacterBody2D
 
 
+const DEBUG_JUMP_INDICATOR = preload("uid://cagsp35axl5wh")
+
 #region /// export variables
-@export var move_speed: float = 100
+@export var move_speed: float = 100.0
+@export var jump_velocity: float = 450.0
 #endregion
 
 #region /// state machine variables
@@ -78,8 +81,19 @@ func change_state(new_state: PlayerState) -> void:
 	states.resize(3)
 	$Label.text = current_state.name
 	
+	
 func update_direction() -> void:
 	
 	var x_axis = Input.get_axis("left", "right")
 	var y_axis = Input.get_axis("up", "down")
 	direction = Vector2(x_axis, y_axis)
+	
+	
+func add_debug_indicator(color: Color = Color.RED) -> void:
+	
+	var debug_indicator: Node2D = DEBUG_JUMP_INDICATOR.instantiate()
+	get_tree().root.add_child(debug_indicator)
+	debug_indicator.global_position = global_position
+	debug_indicator.modulate = color
+	await get_tree().create_timer(3.0).timeout
+	debug_indicator.queue_free()

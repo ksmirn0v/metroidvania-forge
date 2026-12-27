@@ -8,6 +8,8 @@ var next_state: PlayerState
 # reference to all other states
 @onready var idle: PlayerStateIdle = %Idle
 @onready var run: PlayerStateRun = %Run
+@onready var jump: PlayerStateJump = %Jump
+@onready var fall: PlayerStateFall = %Fall
 #endregion
 
 
@@ -27,12 +29,12 @@ func exit() -> void:
 	
 	
 func handle_input(_event: InputEvent) -> PlayerState:
-	return null
+	return next_state
 	
 	
 func process(_delta: float) -> PlayerState:
-	return null
+	return next_state
 	
 	
 func physics_process(_delta: float) -> PlayerState:
-	return null
+	return next_state

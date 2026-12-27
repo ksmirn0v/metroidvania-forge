@@ -10,31 +10,38 @@ var next_state: PlayerState
 @onready var run: PlayerStateRun = %Run
 @onready var jump: PlayerStateJump = %Jump
 @onready var fall: PlayerStateFall = %Fall
+@onready var crouch: PlayerStateCrouch = %Crouch
 #endregion
 
 
 func init() -> void:
+	
 	print("init: ", name)
 	pass
 
 
 func enter() -> void:
+	
 	print("enter: ", name)
 	pass
 	
 	
 func exit() -> void:
+	
 	print("exit: ", name)
 	pass
 	
 	
 func handle_input(_event: InputEvent) -> PlayerState:
+	
 	return next_state
 	
 	
 func process(_delta: float) -> PlayerState:
+	
 	return next_state
 	
 	
 func physics_process(_delta: float) -> PlayerState:
+	
 	return next_state

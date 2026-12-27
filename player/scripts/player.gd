@@ -3,11 +3,20 @@ class_name Player extends CharacterBody2D
 
 const DEBUG_JUMP_INDICATOR = preload("uid://cagsp35axl5wh")
 
+#region /// on ready variables
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var collision_stand: CollisionShape2D = $CollisionStand
+@onready var collision_crouch: CollisionShape2D = $CollisionCrouch
+@onready var one_way_platform_raycast: RayCast2D = $OneWayPlatformRaycast
+#endregion
+
+
 #region /// export variables
 @export var move_speed: float = 100.0
 @export var jump_velocity: float = 450.0
 @export var coyote_time: float = 0.125
 @export var jump_buffer_time: float = 0.2
+@export var deceleration_rate: float = 10.0
 #endregion
 
 #region /// state machine variables
@@ -26,6 +35,7 @@ var gravity_multiplier: float = 1.0
 
 
 func _ready() -> void:
+	
 	initialize_states()
 
 
@@ -35,6 +45,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
+	
 	update_direction()
 	change_state(current_state.process(_delta))
 

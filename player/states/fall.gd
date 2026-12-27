@@ -1,10 +1,52 @@
 class_name PlayerStateFall extends PlayerState
 	
 	
+var coyote_timer: float = 0.0
+var buffer_timer: float = 0.0
+var fall_gravity_multiplier: float = 1.165
+	
+	
+func enter() -> void:
+	
+	super.enter()
+	player.gravity_multiplier = fall_gravity_multiplier
+	if player.previous_state == jump:
+		coyote_timer = 0.0
+	else:
+		coyote_timer = player.coyote_time
+
+
+func exit() -> void:
+	
+	super.exit()
+	player.gravity_multiplier = 1.0
+
+
+func handle_input(_event: InputEvent) -> PlayerState:
+	
+	if _event.is_action_pressed("jump"):
+		if coyote_timer > 0:
+			return jump
+		else:
+			buffer_timer = player.jump_buffer_time
+		
+	return next_state
+
+
+func process(_delta: float) -> PlayerState:
+	
+	coyote_timer -= _delta
+	buffer_timer -= _delta
+	
+	return next_state
+
+	
 func physics_process(_delta: float) -> PlayerState:
 	
 	if player.is_on_floor():
 		player.add_debug_indicator(Color.RED)
+		if buffer_timer > 0:
+			return jump
 		return idle
 	
 	player.velocity.x = player.direction.x * player.move_speed

@@ -6,6 +6,8 @@ const DEBUG_JUMP_INDICATOR = preload("uid://cagsp35axl5wh")
 #region /// export variables
 @export var move_speed: float = 100.0
 @export var jump_velocity: float = 450.0
+@export var coyote_time: float = 0.125
+@export var jump_buffer_time: float = 0.2
 #endregion
 
 #region /// state machine variables
@@ -19,6 +21,7 @@ var previous_state: PlayerState:
 #region /// standard variables
 var direction: Vector2 = Vector2.ZERO
 var gravity: float = 980.0
+var gravity_multiplier: float = 1.0
 #endregion
 
 
@@ -38,7 +41,7 @@ func _process(_delta: float) -> void:
 
 func _physics_process(_delta: float) -> void:
 	
-	velocity.y += gravity * _delta
+	velocity.y += gravity * _delta * gravity_multiplier
 	move_and_slide()
 	
 	change_state(current_state.physics_process(_delta))

@@ -15,15 +15,35 @@ size = Vector2(32, 32)
 
 [node name="Playground" type="Node2D" unique_id=1644707172]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=61236414]
+[node name="Floor" type="Sprite2D" parent="." unique_id=61236414]
 position = Vector2(239, 269)
 scale = Vector2(16, 1)
 texture = SubResource("GradientTexture2D_rupst")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=803182731]
+[node name="StaticBody2D" type="StaticBody2D" parent="Floor" unique_id=803182731]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1762926072]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor/StaticBody2D" unique_id=1762926072]
+shape = SubResource("RectangleShape2D_rupst")
+
+[node name="LeftWall" type="Sprite2D" parent="." unique_id=1800186289]
+position = Vector2(0, 119.5)
+scale = Vector2(1.0625001, 8.53125)
+texture = SubResource("GradientTexture2D_rupst")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="LeftWall" unique_id=185538025]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall/StaticBody2D" unique_id=1601460643]
 shape = SubResource("RectangleShape2D_rupst")
 
 [node name="Player" parent="." unique_id=527258510 instance=ExtResource("1_rupst")]
 position = Vector2(235, 200)
+
+[node name="RightWall" type="Sprite2D" parent="." unique_id=1488627333]
+position = Vector2(477.99997, 119.5)
+scale = Vector2(1.0625001, 8.53125)
+texture = SubResource("GradientTexture2D_rupst")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="RightWall" unique_id=352119542]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall/StaticBody2D" unique_id=2021736988]
+shape = SubResource("RectangleShape2D_rupst")

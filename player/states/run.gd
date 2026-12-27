@@ -21,8 +21,11 @@ func handle_input(_event: InputEvent) -> PlayerState:
 	
 	
 func process(_delta: float) -> PlayerState:
-	return null
+	if player.direction.x == 0:
+		return idle
+	return next_state
 	
 	
 func physics_process(_delta: float) -> PlayerState:
-	return null
+	player.velocity.x = player.direction.x * player.move_speed
+	return next_state

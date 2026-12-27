@@ -24,7 +24,18 @@ shape = SubResource("RectangleShape2D_kqu6x")
 [node name="States" type="Node" parent="." unique_id=136156447]
 
 [node name="Idle" type="Node" parent="States" unique_id=394784835]
+unique_name_in_owner = true
 script = ExtResource("2_rkbax")
 
 [node name="Run" type="Node" parent="States" unique_id=1423248687]
+unique_name_in_owner = true
 script = ExtResource("3_g1dw6")
+
+[node name="Label" type="Label" parent="." unique_id=1285008479]
+offset_left = -22.0
+offset_top = -66.0
+offset_right = 22.0
+offset_bottom = -49.0
+theme_override_font_sizes/font_size = 12
+text = "Player"
+horizontal_alignment = 1

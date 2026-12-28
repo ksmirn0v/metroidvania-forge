@@ -9,6 +9,11 @@ func enter() -> void:
 	player.add_debug_indicator(Color.LIME_GREEN)
 	player.velocity.y = -player.jump_velocity
 	
+	if player.previous_state == fall and not Input.is_action_just_pressed("jump"):
+		await get_tree().physics_frame
+		player.velocity.y *= 0.5
+		player.change_state(fall)
+	
 	
 func exit() -> void:
 	
@@ -54,5 +59,5 @@ func set_jump_frame() -> void:
 		0.0,
 		0.5
 	)
-	player.animation_player.seek(frame, true)
+	player.animation_player.seek(frame)
 	

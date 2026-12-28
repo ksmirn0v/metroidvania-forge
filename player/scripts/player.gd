@@ -19,6 +19,7 @@ const DEBUG_JUMP_INDICATOR = preload("uid://cagsp35axl5wh")
 @export var jump_buffer_time: float = 0.2
 @export var deceleration_rate: float = 10.0
 @export var max_fall_velocity: float = 600.0
+@export var debug_indicator_active: bool = false
 #endregion
 
 #region /// state machine variables
@@ -116,9 +117,10 @@ func update_direction() -> void:
 	
 func add_debug_indicator(color: Color = Color.RED) -> void:
 	
-	var debug_indicator: Node2D = DEBUG_JUMP_INDICATOR.instantiate()
-	get_tree().root.add_child(debug_indicator)
-	debug_indicator.global_position = global_position
-	debug_indicator.modulate = color
-	await get_tree().create_timer(3.0).timeout
-	debug_indicator.queue_free()
+	if debug_indicator_active:
+		var debug_indicator: Node2D = DEBUG_JUMP_INDICATOR.instantiate()
+		get_tree().root.add_child(debug_indicator)
+		debug_indicator.global_position = global_position
+		debug_indicator.modulate = color
+		await get_tree().create_timer(3.0).timeout
+		debug_indicator.queue_free()

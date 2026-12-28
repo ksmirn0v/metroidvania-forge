@@ -22,6 +22,7 @@ func exit() -> void:
 	
 	super.exit()
 	player.gravity_multiplier = 1.0
+	buffer_timer = 0
 
 
 func handle_input(_event: InputEvent) -> PlayerState:

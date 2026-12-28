@@ -1,6 +1,11 @@
 class_name PlayerStateRun extends PlayerState
 	
 	
+func enter() -> void:
+	super.enter()
+	player.animation_player.play("run")
+
+	
 func handle_input(_event: InputEvent) -> PlayerState:
 	
 	if _event.is_action_pressed("jump"):

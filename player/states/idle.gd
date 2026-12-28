@@ -1,5 +1,10 @@
 class_name PlayerStateIdle extends PlayerState
-	
+
+
+func enter() -> void:
+	super.enter()
+	player.animation_player.play("idle")
+
 	
 func handle_input(_event: InputEvent) -> PlayerState:
 	

@@ -9,6 +9,8 @@ var fall_gravity_multiplier: float = 1.165
 func enter() -> void:
 	
 	super.enter()
+	player.animation_player.play("jump")
+	player.animation_player.pause()
 	player.gravity_multiplier = fall_gravity_multiplier
 	if player.previous_state == jump:
 		coyote_timer = 0.0
@@ -37,6 +39,7 @@ func process(_delta: float) -> PlayerState:
 	
 	coyote_timer -= _delta
 	buffer_timer -= _delta
+	set_jump_frame()
 	
 	return next_state
 
@@ -52,3 +55,15 @@ func physics_process(_delta: float) -> PlayerState:
 	player.velocity.x = player.direction.x * player.move_speed
 	
 	return next_state
+	
+
+func set_jump_frame() -> void:
+	
+	var frame: float = remap(
+		player.velocity.y,
+		0.0,
+		player.max_fall_velocity,
+		0.5,
+		1.0
+	)
+	player.animation_player.seek(frame, true)

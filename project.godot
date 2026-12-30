@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="metroidvania-forge"
-run/main_scene="uid://c1jp1g0o55irr"
+run/main_scene="uid://b6t2ay53mp8al"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

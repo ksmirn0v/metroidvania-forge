@@ -13,7 +13,7 @@ const DEBUG_JUMP_INDICATOR = preload("uid://cagsp35axl5wh")
 
 
 #region /// export variables
-@export var move_speed: float = 100.0
+@export var move_speed: float = 150.0
 @export var jump_velocity: float = 450.0
 @export var coyote_time: float = 0.125
 @export var jump_buffer_time: float = 0.2

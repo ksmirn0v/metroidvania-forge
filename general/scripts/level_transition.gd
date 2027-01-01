@@ -29,11 +29,50 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 		
-	area_2d.body_entered.connect(_on_player_entered)
+	SceneManager.new_scene_ready.connect(_on_new_scene_ready)
+	SceneManager.load_scene_finished.connect(_on_load_scene_finished)
+
+
+func _on_new_scene_ready(target_name: String, offset: Vector2) -> void:
 	
+	if target_name != name:
+		return
+		
+	var player: Node = get_tree().get_first_node_in_group("Player")
+	player.global_position = global_position + offset
+	
+		
+	
+	
+func _on_load_scene_finished() -> void:
+	
+	area_2d.monitoring = false
+	area_2d.body_entered.connect(_on_player_entered)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	area_2d.monitoring = true
 	
 func _on_player_entered(node_2d: Node2D) -> void:
-	get_tree().change_scene_to_file(target_level)
+	
+	SceneManager.transition_scene(
+		target_level,
+		target_area_name,
+		get_offset(node_2d),
+		get_transition_direction()
+	)
+	
+	
+func get_transition_direction() -> String:
+	
+	match location:
+		SIDE.LEFT:
+			return "left"
+		SIDE.RIGHT:
+			return "right"
+		SIDE.TOP:
+			return "up"
+		_:
+			return "down"
 
 
 func apply_area_settings() -> void:
@@ -55,3 +94,23 @@ func apply_area_settings() -> void:
 		else:
 			area_2d.scale.y = 1
 		
+		
+func get_offset(player: Node2D) -> Vector2:
+	
+	var offset: Vector2 = Vector2.ZERO
+	var player_position: Vector2 = player.global_position
+	if location == SIDE.LEFT or location == SIDE.RIGHT:
+		offset.y = player_position.y - self.global_position.y
+		if location == SIDE.LEFT:
+			offset.x = -12
+		else:
+			offset.x = 12
+	else:
+		offset.x = player_position.x - self.global_position.x
+		if location == SIDE.TOP:
+			offset.y = -2
+		else:
+			offset.y = 48
+		
+	
+	return offset
